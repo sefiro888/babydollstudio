@@ -642,3 +642,11 @@ background:linear-gradient(90deg,rgba(201,162,74,.28),transparent 9%,transparent
 @media(prefers-reduced-motion:reduce){.carp-in,.carp-hint{transition:none}.carp-open .carp-sheet:hover .carp-in{transform:none}}
 
 
+
+/* Botón redondo del móvil con aro giratorio */
+.bm-reservar .bm-aro{--giro:0deg;width:52px;height:52px;margin-top:-26px;border:2.5px solid transparent;color:var(--oro-claro,#efd99a);
+  background:linear-gradient(#0d0a09,#0d0a09) padding-box,conic-gradient(from var(--giro),#7a5d22,#efd99a 18%,#fff3c9 25%,#efd99a 32%,#7a5d22 55%,#7a5d22 75%,#b08a3c 90%,#7a5d22) border-box;
+  box-shadow:0 8px 22px -6px rgba(201,162,74,.85);animation:giro 5s linear infinite}
+.bm-reservar .bm-aro svg{width:22px;height:22px}
+.sin-mov .bm-reservar .bm-aro{animation:none!important}
+@media(prefers-reduced-motion:reduce){.bm-reservar .bm-aro{animation:none}}

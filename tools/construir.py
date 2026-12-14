@@ -378,7 +378,9 @@ def portadas_html(cols1, cols2, cols3):
  <video muted loop playsinline preload="none" poster="{img("vid-recepcion")}"></video>
  <div class="vid-txt">{eyebrow}<h1 class="palabras">Te recibe <em>Adriana</em></h1><p class="lead rv d1">Un estudio con carácter, donde cada cita empieza escuchándote. Reserva y elige tu día y tu hora.</p>{botones}{chips}</div></section>''')
     sel = '<div class="selector-portada" aria-label="Elegir portada"><button class="sp-ant" aria-label="Portada anterior">‹</button><span class="sp-txt"><small>Portada</small><b>1/7 · Fotos en movimiento</b></span><button class="sp-sig" aria-label="Portada siguiente">›</button></div>'
-    return ''.join(out) + sel
+    r = ''.join(out); h = '<h1 class="palabras">'; k = r.find(h) + len(h)
+    r = r[:k] + r[k:].replace(h, '<h1 class="palabras" role="heading" aria-level="2">')
+    return r + sel
 
 def pagina_inicio():
     c1, c2, c3 = ['bk-37', 'bk-12', 'bk-54', 'bk-50', 'bk-53', 'g-01'], ['bk-59', 'bk-26', 'bk-13', 'bk-22', 'bk-11', 'bk-64'], ['bk-60', 'bk-43', 'bk-65', 'bk-28', 'bk-39', 'g-07']
@@ -446,7 +448,7 @@ def pagina_familia(f):
     indice = f'<nav class="indice" aria-label="En esta página"><div class="wrap"><a href="#descubre">Descubre</a><a href="#elige">Elige</a><a href="#precios">Precios</a><a href="#proceso">Proceso</a><a href="#resultados">Resultados</a>{sec_video}<a href="#cuidados">Cuidados</a><a href="#dudas">Dudas</a><button class="btn btn-oro" data-reservar="{k0}">Reservar</button></div></nav>'
     intro = ''.join(f'<p>{e(p)}</p>' for p in f['intro'])
     ficha = ''.join(f'<dt>{e(a)}</dt><dd>{e(b)}</dd>' for a, b in f['ficha'])
-    guia = ''.join(f'<a class="rv d{i % 3}" href="#it-{k}"><small>{e(a)}</small><h4>{e(b)}</h4><p>{e(c)}</p><span class="ver">Ver opción →</span></a>' for i, (a, b, c, k) in enumerate(f['guia']))
+    guia = ''.join(f'<a class="rv d{i % 3}" href="{('#' if k in {i['id'] for i in items} else FAM_DE[ITEMS[k]['grupo']]['slug'] + '.html#')}it-{k}"><small>{e(a)}</small><h4>{e(b)}</h4><p>{e(c)}</p><span class="ver">Ver opción →</span></a>' for i, (a, b, c, k) in enumerate(f['guia']))
     ideal = ''.join(f'<div class="rv d{i % 3}">{ico(ic)}<h4>{e(t)}</h4><p>{e(d)}</p></div>' for i, (ic, t, d) in enumerate(f['ideal']))
     proceso = ''.join(f'<li class="rv d{i % 3}"><h4>{e(t)}</h4><p>{e(d)}</p></li>' for i, (t, d) in enumerate(f['proceso']))
     grupos = ''
