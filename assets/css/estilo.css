@@ -592,16 +592,16 @@ section{position:relative}
 
 /* ===== BOTÓN CON ARO DORADO GIRATORIO (principal) ===== */
 @property --giro{syntax:"<angle>";initial-value:0deg;inherits:false}
-.portada .btn-oro,.hero-pag .botones .btn-oro,.cta-final .btn-oro,.q-res .btn-oro{
+.btn-oro,.btn-res{
   --giro:0deg;border:2px solid transparent;color:var(--oro-claro,#efd99a);
   background:linear-gradient(#0d0a09,#0d0a09) padding-box,conic-gradient(from var(--giro),#7a5d22,#efd99a 18%,#fff3c9 25%,#efd99a 32%,#7a5d22 55%,#7a5d22 75%,#b08a3c 90%,#7a5d22) border-box;
   background-size:auto;box-shadow:0 0 0 1px rgba(239,217,154,.08),0 16px 36px -16px rgba(201,162,74,.75);animation:giro 5s linear infinite}
-.portada .btn-oro:hover,.hero-pag .botones .btn-oro:hover,.cta-final .btn-oro:hover,.q-res .btn-oro:hover{color:#fff;background-position:0 0;animation-duration:2s}
-.portada .btn-oro::after,.hero-pag .botones .btn-oro::after,.cta-final .btn-oro::after,.q-res .btn-oro::after{display:none}
-.q-res .btn-oro{background:linear-gradient(#0d0a09,#0d0a09) padding-box,conic-gradient(from var(--giro),#7a5d22,#efd99a 18%,#fff3c9 25%,#efd99a 32%,#7a5d22 55%,#7a5d22 75%,#b08a3c 90%,#7a5d22) border-box}
+.btn-oro:hover,.btn-res:hover{color:#fff;background-position:0 0;animation-duration:2s}
+.btn-oro::after,.btn-res::after{display:none}
+.q-res .btn-oro,.btn-res:hover,.btn-res.add{background:linear-gradient(#0d0a09,#0d0a09) padding-box,conic-gradient(from var(--giro),#7a5d22,#efd99a 18%,#fff3c9 25%,#efd99a 32%,#7a5d22 55%,#7a5d22 75%,#b08a3c 90%,#7a5d22) border-box}
 @keyframes giro{to{--giro:360deg}}
-.sin-mov .btn-oro{animation:none!important}
-@media(prefers-reduced-motion:reduce){.portada .btn-oro,.hero-pag .botones .btn-oro,.cta-final .btn-oro,.q-res .btn-oro{animation:none}}
+.sin-mov .btn-oro,.sin-mov .btn-res{animation:none!important}
+@media(prefers-reduced-motion:reduce){.btn-oro,.btn-res{animation:none}}
 
 /* ===== CARPETA PORTFOLIO (dorado y negro) ===== */
 .carp-root{--tint:#c9a24a;--paper:#f7f1e6;position:relative;overflow:hidden;width:100%;height:min(88svh,780px);min-height:560px;color:#fbf3df;isolation:isolate}
@@ -640,3 +640,5 @@ background:linear-gradient(90deg,rgba(201,162,74,.28),transparent 9%,transparent
 .carp-hint:hover{color:#efd99a}.carp-hint:focus-visible{outline:1px solid #efd99a;outline-offset:2px}
 .carp-hint i{display:block;width:5px;height:5px;border-radius:50%;background:var(--oro);box-shadow:0 0 10px var(--oro)}
 @media(prefers-reduced-motion:reduce){.carp-in,.carp-hint{transition:none}.carp-open .carp-sheet:hover .carp-in{transform:none}}
+
+
