@@ -231,7 +231,7 @@
   // Booksy abre el calendario con el tratamiento principal ya elegido; los demás se marcan en la misma pantalla.
   const urlBooksy = () => cesta.length ? `${CFG.booksy}?do=open-widget&variantId=${porId[cesta[0]].v}` : CFG.booksy;
   const urlWA = () => {
-    const txt = cesta.length ? `¡Hola! Me gustaría reservar en The Brows Studio BabyDoll:\n${cesta.map(k => '• ' + porId[k].n).join('\n')}\n¿Qué disponibilidad tenéis?` : '¡Hola! Me gustaría información para reservar una cita en BabyDoll.';
+    const txt = cesta.length ? `¡Hola! Me gustaría reservar en The Brows Studio BabyDoll:\n${cesta.map(k => '• ' + porId[k].n).join('\n')}\n${localStorage.getItem('bd-primera') === '1' ? '(Es mi primera vez en BabyDoll)\n' : ''}¿Qué disponibilidad tenéis?` : '¡Hola! Me gustaría información para reservar una cita en BabyDoll.';
     return `https://wa.me/${CFG.wa}?text=${encodeURIComponent(txt)}`;
   };
   const pintar = () => {
@@ -320,4 +320,10 @@
   if (seg && zonas.length) { const io2 = new IntersectionObserver(es => { seg.classList.toggle('on', es.some(x => x.isIntersecting)); }, { threshold: .1 }); zonas.forEach(z => io2.observe(z)); }
   // Contadores
   const cu = $$('[data-cuenta]'); if (cu.length) { const io3 = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; io3.unobserve(x.target); const f = +x.target.dataset.cuenta; if (root.classList.contains('sin-mov')) return; let t0; const a = t => { t0 ??= t; const k = Math.min((t - t0) / 1400, 1); x.target.textContent = Math.round(f * (1 - Math.pow(1 - k, 3))).toLocaleString('es-ES'); if (k < 1) requestAnimationFrame(a); }; requestAnimationFrame(a); }), { threshold: .6 }); cu.forEach(c => io3.observe(c)); }
+})();
+
+(() => {
+  const c = document.querySelector('#primera-vez'); if (!c) return; const tip = document.querySelector('.primera-tip');
+  const pon = () => { tip.hidden = !c.checked; localStorage.setItem('bd-primera', c.checked ? '1' : '0'); const w = document.querySelector('.ir-wa'); if (w) { try { const u = new URL(w.href); let t = (u.searchParams.get('text') || '').replace('(Es mi primera vez en BabyDoll)\n', ''); if (c.checked) t = t.replace('¿Qué disponibilidad', '(Es mi primera vez en BabyDoll)\n¿Qué disponibilidad'); u.searchParams.set('text', t); w.href = u.toString(); } catch (e) {} } };
+  c.checked = localStorage.getItem('bd-primera') === '1'; tip.hidden = !c.checked; c.addEventListener('change', pon);
 })();

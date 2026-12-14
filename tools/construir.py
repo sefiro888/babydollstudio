@@ -80,7 +80,8 @@ HISTORIAS_JS = {k: dict(t=h['t'], d=h['d'], u=h['u'], items=[img(i) for i in h['
 # ------------------------------------------------------------------ plantilla
 FUENTES = 'https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap'
 BASE = ''
-def head(titulo, desc, og='assets/img/v1-pared.webp', extra=''):
+SITE = 'https://sefiro888.github.io/babydollstudio/'
+def head(titulo, desc, og='assets/img/og-inicio.jpg', extra=''):
     return f'''<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -90,7 +91,7 @@ def head(titulo, desc, og='assets/img/v1-pared.webp', extra=''):
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#0b0909">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="The Brows Studio BabyDoll">
-<meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{og}">
+<meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE + og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Brows Studio BabyDoll · Santa Cruz de Tenerife"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE + og}">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -176,6 +177,7 @@ def pie():
  </div>
  <div class="c-pie">
   <div class="c-fila"><div class="totales"><span class="t-dur">Total</span><b>0 €</b></div><button class="btn btn-oro ir-horas">{ico("cal")} Ver horas</button></div>
+  <label class="primera"><input type="checkbox" id="primera-vez"> Es mi primera vez en BabyDoll</label><p class="primera-tip" hidden>¡Bienvenida! Llega 5 minutos antes, te explicamos todo paso a paso y resolvemos tus dudas antes de empezar.</p>
   <div class="c-extra"><a class="ir-wa" href="{wa()}" target="_blank" rel="noopener">{WA_SVG} o reserva por WhatsApp</a><span class="garantia">{ico("candado")} Agenda oficial en Booksy</span></div>
  </div>
 </aside>
@@ -235,6 +237,7 @@ def escribir(nombre, contenido):
         i = contenido.index(marca)
         if not marca.startswith('<section'): i = contenido.rfind('<section', 0, i)
         contenido = contenido[:i] + fn() + contenido[i:]
+    contenido = contenido.replace('</head>', f'<meta property="og:url" content="{SITE}{nombre}"><link rel="canonical" href="{SITE}{nombre}">\n</head>', 1)
     contenido = contenido.replace('</footer>', X.AJUSTE + '</footer>', 1).replace('</body>', X.SEGUIR + '</body>', 1)
     open(P(nombre), 'w', encoding='utf-8').write(contenido); print('✓', nombre, f'{len(contenido) // 1024} KB')
 
@@ -264,6 +267,7 @@ def resenas_html():
 <p class="lead rv">La valoración máxima de nuestras clientas en la agenda oficial del estudio, y un trato del que habla cada una de ellas.</p>
 <div class="valoracion rv"><div class="val"><b data-n="5.0">5,0</b><span>Valoración en Booksy</span></div><div class="val"><b data-n="145">145</b><span>Opiniones verificadas</span></div><div class="val"><b data-n="{TOTAL}">{TOTAL}</b><span>Servicios en carta</span></div><div class="val"><b data-n="6">6</b><span>Familias de tratamientos</span></div></div>
 <div class="fotos-clientas rv"><img src="{img("bk-07")}" alt="Foto enviada por una clienta tras su pedicura" loading="lazy"><img src="{img("bk-08")}" alt="Foto enviada por una clienta tras su pedicura" loading="lazy"><img src="{img("bk-09")}" alt="Foto enviada por una clienta" loading="lazy"></div>
+<div class="rese-recientes rv"><h3>Valoraciones recientes en Booksy</h3><div>{''.join(f'<article><span class=estrellas>★★★★★</span><b>{n}</b><small>{d} · Cliente verificada</small></article>' for n, d in [('Alicia O.', '14 dic 2026'), ('Cecilia S.', '14 dic 2026'), ('Fátima R.', '13 dic 2026')])}</div></div>
 <p class="nota">Fotos compartidas por clientas en sus reseñas de Booksy. Las opiniones completas pueden leerse en la ficha del estudio.</p>
 <div class="botones rv" style="justify-content:center;margin-top:1.6rem"><a class="btn btn-oro" href="{BOOKSY}" target="_blank" rel="noopener">Leer las 145 opiniones en Booksy ↗</a><a class="btn btn-linea" style="color:var(--oro-osc)" href="{GOOGLE}" target="_blank" rel="noopener">{G_SVG} Ver en Google</a></div></div></section>'''
 
@@ -469,7 +473,7 @@ def pagina_familia(f):
 <div class="centro" style="margin-top:2.6rem"><p style="margin-bottom:1rem;color:var(--tinta-2)">¿Tienes otra pregunta? Escríbenos y te respondemos.</p><a class="btn btn-wa" href="{wa("¡Hola! Tengo una duda sobre " + f["corto"] + ":")}" target="_blank" rel="noopener">{WA_SVG} Preguntar por WhatsApp</a></div></div></section>
 <section class="sec-s crema"><div class="wrap"><div class="centro cab rv"><span class="eyebrow">Combínalo con</span><h2 class="titulo">También te puede <em>gustar</em></h2></div><div class="relacionados">{rel}</div></div></section>
 {cta_final(f"Reserva tu <em>{e(f['corto'])}</em>", "Elige tu tratamiento, añade lo que quieras y escoge día y hora en un solo paso.", "v1-pared")}'''
-    h = head(f'{f["nombre"]} en Santa Cruz de Tenerife · BabyDoll', f['sub'], og=img(f['hero']), extra=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
+    h = head(f'{f["nombre"]} en Santa Cruz de Tenerife · BabyDoll', f['sub'], og=f'assets/img/og-{slug}.jpg', extra=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
     escribir(f'{slug}.html', h + nav() + cuerpo + pie())
 
 # ================================================================ PÁGINAS EXTRA
@@ -595,6 +599,7 @@ def pagina_contacto():
     escribir('contacto.html', head('Contacto y ubicación · The Brows Studio BabyDoll', f'The Brows Studio BabyDoll: {DIR}. Tel. y WhatsApp {TEL}. Horario, mapa y cómo llegar.') + nav('contacto.html') + cuerpo + pie())
 
 if __name__ == '__main__':
+    import og as _og; _og.generar(FAMILIAS)
     pagina_inicio()
     for f in FAMILIAS: pagina_familia(f)
     pagina_gracias(); pagina_servicios(); pagina_reservar(); pagina_antes(); pagina_adriana(); pagina_galeria(); pagina_diario(); pagina_formacion(); pagina_cuidados(); pagina_contacto()
