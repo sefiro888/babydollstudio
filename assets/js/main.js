@@ -40,7 +40,7 @@
         intro.classList.add('salida'); setTimeout(revelarHero, 350);
         setTimeout(() => { document.body.classList.remove('intro-on'); intro.classList.add('fuera'); p.stop(); }, 1250);
       };
-      setTimeout(cerrar, 4600);
+      setTimeout(cerrar, 5200);
       intro.addEventListener('click', cerrar);
     }
   } else setTimeout(revelarHero, 120);

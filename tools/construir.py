@@ -385,9 +385,7 @@ def portadas_html(cols1, cols2, cols3):
 def pagina_inicio():
     c1, c2, c3 = ['bk-37', 'bk-12', 'bk-54', 'bk-50', 'bk-53', 'g-01'], ['bk-59', 'bk-26', 'bk-13', 'bk-22', 'bk-11', 'bk-64'], ['bk-60', 'bk-43', 'bk-65', 'bk-28', 'bk-39', 'g-07']
     col = lambda L: '<div class="col">' + ''.join(f'<img src="{img(i)}" alt="" loading="eager">' for i in L + L) + '</div>'
-    intro = f'''<div id="intro" aria-hidden="true"><div class="muro"><picture><source media="(max-width:760px)" srcset="{img("v1-pared-vertical")}"><img src="{img("v1-pared")}" alt=""></picture></div>
-<div class="velo"></div><canvas class="polvo"></canvas>
-<div class="centro-in"><span class="filete"></span><p class="lema-in">Cejas · Uñas · Piel · Micropigmentación</p></div><span class="progreso"></span><button class="saltar">Entrar ›</button></div>'''
+    intro = f'''<div id="intro" aria-hidden="true"><div class="i-foto"><picture><source media="(max-width:760px)" srcset="{img('intro-movil')}"><img src="{img('v1-pared')}" alt="" fetchpriority="high"></picture></div><svg class="i-aro" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" pathLength="1"/></svg><canvas class="polvo"></canvas><div class="centro-in"><span class="filete"></span><p class="lema-in">Cejas · Uñas · Piel · Micropigmentación</p></div><span class="progreso"></span><button class="saltar">Entrar ›</button></div>'''
     ld = {"@context": "https://schema.org", "@type": "BeautySalon", "name": "The Brows Studio BabyDoll", "telephone": "+34691760676", "url": BOOKSY, "image": "assets/img/v1-pared.webp",
           "address": {"@type": "PostalAddress", "streetAddress": "Calle General Serrano, 43, Local 3", "postalCode": "38004", "addressLocality": "Santa Cruz de Tenerife", "addressCountry": "ES"},
           "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5", "reviewCount": "145"}, "sameAs": [IG, TK, GOOGLE]}

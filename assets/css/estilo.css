@@ -52,28 +52,39 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spac
 .rv.visto{opacity:1;transform:none}.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
 .rv-img{opacity:0;clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--ease),opacity .6s}.rv-img.visto{opacity:1;clip-path:inset(0)}
 .palabras .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em}.palabras .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease)}.palabras.visto .w>span{transform:none}
-/* ===== INTRO (sutil) ===== */
+/* ===== INTRO (iris dorado en ordenador · luces que se encienden en móvil) ===== */
 #intro{position:fixed;inset:0;z-index:500;background:#070605;overflow:hidden;display:grid;place-items:center;transition:opacity 1.1s ease,visibility 0s 1.2s}
 #intro.fuera{display:none}
 #intro.salida{opacity:0;visibility:hidden}
-#intro .muro{position:absolute;inset:0;opacity:0;animation:muroIn 2.4s .1s ease forwards}
-#intro .muro img{width:100%;height:100%;object-fit:cover;transform-origin:49.8% 49.6%;filter:brightness(.92);animation:lento 5.2s .1s cubic-bezier(.3,.1,.3,1) forwards}
-#intro .velo{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 30%,rgba(7,6,5,.7) 80%,#070605 110%),linear-gradient(transparent 60%,rgba(7,6,5,.85))}
-#intro .polvo{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-#intro .centro-in{position:absolute;left:0;right:0;bottom:12vh;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 1.2rem}
-#intro .logo-in{width:clamp(150px,20vw,230px);height:auto;opacity:0;transform:scale(.96);animation:logoIn 1.6s .6s ease forwards}
-#intro .filete{display:block;height:1px;width:0;margin:0 0 1.1rem;background:linear-gradient(90deg,transparent,rgba(239,217,154,.85),transparent);animation:filete 1.4s 1.2s ease forwards}
-#intro .lema-in{font-size:.68rem;letter-spacing:.5em;text-transform:uppercase;color:var(--oro-claro);opacity:0;padding-left:.5em;animation:aparece 1.4s 1.7s ease forwards}
-#intro .progreso{position:absolute;left:50%;bottom:0;width:min(220px,50vw);height:2px;transform:translateX(-50%);background:rgba(239,217,154,.14);overflow:hidden}
-#intro .progreso::after{content:"";position:absolute;inset:0;background:var(--oro-claro);transform:scaleX(0);transform-origin:left;animation:carga 3.9s .3s linear forwards}
-#intro .saltar{position:absolute;right:1.4rem;bottom:1.4rem;z-index:3;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(239,217,154,.7);padding:.8em 1.2em;transition:.3s}
+#intro .i-foto{position:absolute;inset:0;clip-path:circle(0 at 50% 47%);animation:iris 3.7s .5s cubic-bezier(.65,0,.25,1) forwards}
+#intro .i-foto img{width:100%;height:100%;object-fit:cover;transform-origin:50% 47%;transform:scale(.6);animation:iris-img 3.7s .5s cubic-bezier(.65,0,.25,1) forwards}
+#intro .i-aro{position:absolute;left:50%;top:47%;width:min(46vmin,440px);aspect-ratio:1;translate:-50% -50%;overflow:visible;z-index:2;pointer-events:none;animation:aro-sale 1.5s 2.1s cubic-bezier(.5,0,.2,1) forwards}
+#intro .i-aro circle{fill:none;stroke:#efd99a;stroke-width:.9;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(239,217,154,.7));animation:aro-dibuja 1.4s .15s cubic-bezier(.6,0,.2,1) forwards}
+#intro .polvo{position:absolute;inset:0;width:100%;height:100%;opacity:.5;z-index:3}
+#intro .centro-in{position:absolute;left:0;right:0;bottom:11vh;z-index:4;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 1.2rem}
+#intro .filete{display:block;height:1px;width:0;margin:0 0 1.1rem;background:linear-gradient(90deg,transparent,rgba(239,217,154,.9),transparent);animation:filete 1.3s 3.1s ease forwards}
+#intro .lema-in{font-size:.68rem;letter-spacing:.5em;text-transform:uppercase;color:var(--oro-claro);opacity:0;padding-left:.5em;text-shadow:0 2px 14px #000;animation:aparece 1.3s 3.4s ease forwards}
+#intro .progreso{position:absolute;left:50%;bottom:0;width:min(220px,50vw);height:2px;transform:translateX(-50%);background:rgba(239,217,154,.14);overflow:hidden;z-index:4}
+#intro .progreso::after{content:"";position:absolute;inset:0;background:var(--oro-claro);transform:scaleX(0);transform-origin:left;animation:carga 4.6s .2s linear forwards}
+#intro .saltar{position:absolute;right:1.4rem;bottom:1.4rem;z-index:5;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(239,217,154,.75);padding:.8em 1.2em;transition:.3s}
 #intro .saltar:hover{color:#fff3cf}
-@keyframes muroIn{to{opacity:1}}
-@keyframes lento{from{transform:scale(1)}to{transform:scale(1.16)}}
-@keyframes logoIn{to{opacity:1;transform:none}}
+@keyframes iris{0%{clip-path:circle(0 at 50% 47%)}30%{clip-path:circle(22vmin at 50% 47%)}48%{clip-path:circle(22vmin at 50% 47%)}100%{clip-path:circle(150vmax at 50% 47%)}}
+@keyframes iris-img{0%{transform:scale(.6)}48%{transform:scale(.62)}100%{transform:scale(1.04)}}
+@keyframes aro-dibuja{to{stroke-dashoffset:0}}
+@keyframes aro-sale{to{transform:scale(6);opacity:0}}
 @keyframes filete{to{width:min(260px,52vw)}}
 @keyframes aparece{to{opacity:1}}
 @keyframes carga{to{transform:scaleX(1)}}
+/* móvil: la imagen vertical, y las luces del rótulo se encienden como un neón */
+@media(max-width:760px){
+  #intro .i-aro{display:none}
+  #intro .i-foto{clip-path:none;animation:none}
+  #intro .i-foto img{transform:scale(1.08);animation:enciende 2.6s .3s linear forwards,empuja 5.4s .2s cubic-bezier(.3,.1,.3,1) forwards}
+  #intro .filete{animation-delay:2.2s}#intro .lema-in{animation-delay:2.5s}
+  #intro .centro-in{bottom:9vh}#intro .lema-in{font-size:.6rem;letter-spacing:.3em;padding-left:.3em}
+}
+@keyframes enciende{0%{filter:brightness(.05)}14%{filter:brightness(.05)}18%{filter:brightness(.55)}22%{filter:brightness(.1)}32%{filter:brightness(.75)}37%{filter:brightness(.25)}52%{filter:brightness(1)}100%{filter:brightness(1)}}
+@keyframes empuja{to{transform:scale(1)}}
 body.intro-on{overflow:hidden}
 /* ===== CABECERA ===== */
 .top{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4s,box-shadow .4s,transform .4s}
