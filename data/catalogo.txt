@@ -1,0 +1,51 @@
+hilo|Diseño y depilación con hilo|mirada.webp|La forma de tus cejas empieza por tus rasgos.|La primera visita empieza con un diseño de cejas. Adriana estudia la forma de la mirada y después perfila con hilo de algodón.
+diseno-de-cejas|Diseño + depilación|15|20|Si es tu primera vez, esta cita combina diseño, medición de tus rasgos y perfilado con hilo.
+cejas|Cejas|10|10|Perfilado con hilo para mantener el contorno de tus cejas.
+labio-superior|Labio superior|5|5|Depilación con hilo en la zona del labio superior.
+cejas-y-labio|Cejas + labio|12|10|Dos zonas en la misma visita: cejas y labio superior.
+cejas-y-pomulos|Cejas + pómulos|12|15|Perfilado de cejas y depilación de pómulos con hilo.
+cejas-labio-pomulos|Cejas + labio + pómulos|15||Combina estas tres zonas en una misma visita.
+cejas-labio-menton|Cejas + labio + mentón|15||Perfilado de cejas y depilación con hilo en labio y mentón.
+cejas-y-patillas|Cejas + patillas|15||Depilación con hilo en cejas y patillas.
+hilo-facial|Facial completo|25||Depilación facial con hilo. Consulta con Adriana las zonas que quieres tratar.
+henna|Henna Brows|brows-resultado.webp|Un acabado con más definición.|El sombreado temporal ayuda a dibujar el contorno y a dar densidad visual a las cejas. Comenta el tono y la intensidad que te gustaría conseguir.
+henna-brows|Henna Brows|25|60|Color temporal y forma más visible para una ocasión o para tu rutina.
+laminado|Laminado de cejas|brows-detalle.webp|Cada pelo en su sitio.|Lift Brows trabaja la dirección del pelo para conseguir un acabado peinado. Elige la versión con color si también buscas más intensidad.
+lift-brows-sin-color|Lift Brows (sin color)|30|60|Laminado y peinado de la ceja manteniendo su color.
+lift-brows-con-color|Lift Brows (con color)|35|60|Laminado con un paso de color para definir la ceja.
+pestanas|Lifting de pestañas|pestanas.webp|Curvatura para tus pestañas naturales.|Lash Lift eleva la pestaña natural y añade tinte para acentuar la mirada.
+lash-lift|Lash Lift (con tinte)|50|75|Lifting y tinte en una misma visita.
+manicura|Manicura|manicura.webp|El detalle empieza en tus manos.|Desde cortar y limar hasta un semipermanente con nivelación. Elige el acabado y consulta diseños elaborados con el estudio.
+manos-cortar-limar|Cortar y limar|6|15|Da forma a las uñas de las manos con corte y limado.
+manicura-express|Manicura express tradicional (sin esmalte)|12|30|Una cita de manicura tradicional con acabado natural.
+manicura-semipermanente|Manicura semipermanente|23|60|Esmaltado semipermanente para las uñas de las manos.
+manicura-nivelacion|Manicura semipermanente con nivelación|26|75|Semipermanente con nivelación de la superficie de la uña.
+retirada-manos|Retirada semipermanente|6|15|Retirada en manos de un esmaltado realizado en BabyDoll.
+retirada-manos-otro-centro|Retirada semipermanente (de otro centro)|8||Retirada en manos de un esmaltado aplicado en otro centro.
+gel-x|Extensiones Gel-X|gelx.webp|Forma, longitud y acabado.|Primera puesta, mantenimiento y retirada de extensiones. Comenta con el estudio el largo y la forma que buscas.
+primera-puesta-gel-x|Primera puesta Gel-X|40|120|Primera aplicación de extensiones de uñas Gel-X.
+relleno-gel-x|Relleno Gel-X|28|90|Mantenimiento de las extensiones Gel-X.
+arreglo-una|Arreglo uña rota|2|5|Cita para arreglar una uña rota. Comenta con el estudio el trabajo que llevas.
+retirada-extension|Retirada de extensión de uña|8|20|Retirada de extensiones aplicadas en BabyDoll.
+retirada-extension-otro|Retirada de extensión de uña (otro centro)|10|20|Retirada de extensiones que se aplicaron en otro centro.
+pedicura|Pedicura|pedicura.webp|El cuidado, hasta el último detalle.|Pedicura tradicional, semipermanente o spa. Elige el acabado antes de abrir la agenda.
+pies-cortar-limar|Cortar y limar|8|20|Corte y limado de las uñas de los pies.
+pedicura-tradicional|Pedicura tradicional (sin esmalte)|22|45|Pedicura tradicional de acabado natural.
+pedicura-semipermanente|Pedicura semipermanente|30|60|Pedicura con esmaltado semipermanente.
+pedicura-spa|Pedicura semipermanente spa|35|90|La cita de pedicura spa con acabado semipermanente.
+refuerzo-pedicura|Extra refuerzo en pedicura|3|5|Complemento para una pedicura. Confirma la combinación en Booksy.
+retirada-pies|Retirada semipermanente|6||Retirada en pies del esmaltado aplicado en BabyDoll.
+retirada-pies-otro-centro|Retirada semipermanente (otro centro)|8||Retirada en pies de un esmaltado aplicado en otro centro.
+combos|Combos de manos y pies|unas.webp|Manos y pies en la misma cita.|Elige entre cuidado tradicional, esmaltado semipermanente o la combinación con nivelación que ofrece el estudio.
+combo-tradicional|Manicura + pedicura tradicional (sin esmalte)|30|90|Manicura y pedicura tradicionales en una sola visita.
+combo-semipermanente|Manicura + pedicura semipermanente (sin refuerzo)|45|150|Esmaltado semipermanente para manos y pies.
+combo-nivelacion|Manicura + pedicura (sin agua) + nivelación (semi)|50|150|La combinación con nivelación y pedicura sin agua.
+faciales|Tratamientos faciales|tratamiento.webp|Una cita para dedicarle tiempo a tu piel.|La carta incluye limpieza profunda, peeling y sesiones de Dermapen. Adriana puede orientarte sobre cuál encaja con tu piel antes de reservar.
+limpieza-facial|Limpieza facial profunda|50|75|Limpieza facial de cabina. Comenta con el estudio qué productos usas y qué te gustaría tratar.
+dermapen-facial|Dermapen Facial (1 sesión)|65|60|Una sesión facial. Consulta la indicación y los cuidados con el estudio.
+dermapen-ojos|Bono 4 sesiones Dermapen (contorno de ojos)|135|45|Bono de cuatro citas para el contorno de ojos. Consulta la valoración previa con Adriana.
+bono-peeling|Bono 4 peeling faciales|190|50|Bono de cuatro sesiones de peeling facial. El estudio orienta sobre el tipo de peeling en la cita.
+peeling-facial|Peeling facial (1 sesión)|55|50|Una sesión de peeling facial. Consulta las indicaciones y los cuidados posteriores.
+bono-dermapen|Bono 4 sesiones Dermapen|220|60|Bono de cuatro sesiones faciales con Dermapen.
+micropigmentacion|Micropigmentación|adriana-trabajo.webp|Primero, una valoración juntas.|Si estás valorando micropigmentación de cejas o labios, esta es la cita para hablar de diseño, color y cuidados.
+valoracion-micro|Consulta de valoración|0.01|30|Adriana revisa el diseño y el color contigo y explica las opciones para cejas o labios. Consulta el importe final que muestra Booksy.
