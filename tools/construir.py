@@ -351,7 +351,7 @@ def portadas_html(cols1, cols2, cols3):
     out.append(f'''<section class="hero portada p-video v-adriana" data-portada="7" data-nombre="Vídeo: Adriana" data-video="assets/video/recepcion.mp4" hidden>
  <video muted loop playsinline preload="none" poster="{img("vid-recepcion")}"></video>
  <div class="vid-txt">{eyebrow}<h1 class="palabras">Te recibe <em>Adriana</em></h1><p class="lead rv d1">Un estudio con carácter, donde cada cita empieza escuchándote. Reserva y elige tu día y tu hora.</p>{botones}{chips}</div></section>''')
-    sel = '<div class="selector-portada" aria-label="Elegir portada"><button class="sp-ant" aria-label="Portada anterior">‹</button><span class="sp-txt"><small>Portada</small><b>1/5 · Fotos en movimiento</b></span><button class="sp-sig" aria-label="Portada siguiente">›</button></div>'
+    sel = '<div class="selector-portada" aria-label="Elegir portada"><button class="sp-ant" aria-label="Portada anterior">‹</button><span class="sp-txt"><small>Portada</small><b>1/7 · Fotos en movimiento</b></span><button class="sp-sig" aria-label="Portada siguiente">›</button></div>'
     return ''.join(out) + sel
 
 def pagina_inicio():

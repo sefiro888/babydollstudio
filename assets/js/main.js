@@ -51,7 +51,7 @@
   const vids = $$('.portada[data-video]');
   if (portadas.length) {
     let pol = null, tSlide = null, total = portadas.length, pedida = 0, mostrarVideo = null;
-    vids.forEach(sec => { const movil = matchMedia('(max-width:760px)').matches && sec.dataset.videoMovil; const url = movil || sec.dataset.video; fetch(url, { method: 'HEAD' }).then(r => { const v = $('video', sec); if (!r.ok || !v) return; if (movil && sec.dataset.posterMovil) v.poster = sec.dataset.posterMovil; v.src = url; v.preload = 'auto'; portadas.push(sec); portadas.sort((x, y) => +x.dataset.portada - +y.dataset.portada); total = portadas.length; if (pedida === +sec.dataset.portada && mostrarVideo) mostrarVideo(pedida); }).catch(() => {}); });
+    vids.forEach(sec => { const movil = matchMedia('(max-width:760px)').matches && sec.dataset.videoMovil; const url = movil || sec.dataset.video; fetch(url, { method: 'HEAD' }).then(r => { const v = $('video', sec); if (!r.ok || !v) return; if (movil && sec.dataset.posterMovil) v.poster = sec.dataset.posterMovil; v.src = url; v.preload = 'auto'; portadas.push(sec); portadas.sort((x, y) => +x.dataset.portada - +y.dataset.portada); total = portadas.length; const tl = $('.sp-txt b'); if (tl) tl.textContent = tl.textContent.replace(/^(\d+)\/\d+/, '$1/' + total); if (pedida === +sec.dataset.portada && mostrarVideo) mostrarVideo(pedida); }).catch(() => {}); });
     const slides = sec => {
       clearInterval(tSlide);
       const sl = $$('.slide', sec), caps = $$('.sl-cap', sec), dots = $$('.sl-dot', sec);
