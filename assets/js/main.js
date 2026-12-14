@@ -284,3 +284,40 @@
   const qs = new URLSearchParams(location.search).get('reservar'); if (qs) setTimeout(() => anadir(qs), 700);
   pintar();
 })();
+
+/* ===== EXTRAS ===== */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  // Reducir animaciones
+  if (localStorage.getItem('bd-sinmov') === '1') root.classList.add('sin-mov');
+  $$('.btn-mov').forEach(b => { b.setAttribute('aria-pressed', root.classList.contains('sin-mov')); b.addEventListener('click', () => { const on = root.classList.toggle('sin-mov'); localStorage.setItem('bd-sinmov', on ? '1' : '0'); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Activar animaciones' : 'Reducir animaciones'; }); if (root.classList.contains('sin-mov')) b.textContent = 'Activar animaciones'; });
+  // Separadores dorados animados
+  const ios = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('on'); ios.unobserve(x.target); } }), { threshold: .5 });
+  $$('.sec').forEach((s, i) => { if (i === 0 || s.closest('.hero')) return; const d = document.createElement('div'); d.className = 'sep-oro'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i>'; s.prepend(d); ios.observe(d); });
+  // Test de tratamiento
+  const q = $('.quiz');
+  if (q) {
+    const mapa = JSON.parse(q.dataset.test), resp = []; const pasos = $$('.q-paso', q), res = $('.q-res', q), prog = $('.q-prog i', q), rei = $('.q-reiniciar', q);
+    const euros = n => n ? n.toLocaleString('es-ES', { minimumFractionDigits: n % 1 ? 2 : 0 }) + ' €' : 'Valoración';
+    q.addEventListener('click', e => {
+      const b = e.target.closest('.q-ops button'); if (!b) return; resp.push(b.dataset.v); const n = resp.length;
+      pasos.forEach((p, i) => p.classList.toggle('on', i === n)); prog.style.width = (n / 3 * 100) + '%';
+      if (n === 3) {
+        const k = mapa[resp[0]][+resp[1]], it = (window.CARTA || []).find(x => x.k === k);
+        if (!it) return;
+        const nota = resp[2] === 'si' ? 'Como es tu primera vez, te lo explicamos todo paso a paso en la cita.' : 'Si ya lo conoces, Adriana ajusta el resultado a lo que más te gustó.';
+        res.innerHTML = '<img src="' + it.img + '" alt=""><div><small>Te recomendamos</small><h3></h3><p>' + (it.d ? '◷ ' + it.d + ' min · ' : '') + 'Desde ' + euros(it.p) + '</p><p>' + nota + '</p></div><div class="acc"><button class="btn btn-oro" data-reservar="' + k + '">Reservar este tratamiento</button><a class="btn btn-linea" href="servicios.html">Ver todos</a></div>';
+        $('h3', res).textContent = it.n; res.classList.add('on'); rei.hidden = false;
+      }
+    });
+    rei.addEventListener('click', () => { resp.length = 0; res.classList.remove('on'); rei.hidden = true; prog.style.width = 0; pasos.forEach((p, i) => p.classList.toggle('on', i === 0)); });
+  }
+  // Muro de Instagram bajo demanda
+  $$('.muro-ig').forEach(m => $('.muro-btn', m).addEventListener('click', () => { const f = document.createElement('iframe'); f.src = m.dataset.muro; f.loading = 'lazy'; f.title = 'Publicaciones de Instagram de BabyDoll'; f.setAttribute('allowtransparency', 'true'); $('p', m).remove(); $('.muro-btn', m).replaceWith(f); }));
+  // Botón flotante de seguir
+  const seg = $('.seguir-flota'), zonas = $$('.ig-grid, .red-cab');
+  if (seg && zonas.length) { const io2 = new IntersectionObserver(es => { seg.classList.toggle('on', es.some(x => x.isIntersecting)); }, { threshold: .1 }); zonas.forEach(z => io2.observe(z)); }
+  // Contadores
+  const cu = $$('[data-cuenta]'); if (cu.length) { const io3 = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; io3.unobserve(x.target); const f = +x.target.dataset.cuenta; if (root.classList.contains('sin-mov')) return; let t0; const a = t => { t0 ??= t; const k = Math.min((t - t0) / 1400, 1); x.target.textContent = Math.round(f * (1 - Math.pow(1 - k, 3))).toLocaleString('es-ES'); if (k < 1) requestAnimationFrame(a); }; requestAnimationFrame(a); }), { threshold: .6 }); cu.forEach(c => io3.observe(c)); }
+})();

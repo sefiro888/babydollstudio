@@ -179,7 +179,7 @@ def pie():
   <div class="c-extra"><a class="ir-wa" href="{wa()}" target="_blank" rel="noopener">{WA_SVG} o reserva por WhatsApp</a><span class="garantia">{ico("candado")} Agenda oficial en Booksy</span></div>
  </div>
 </aside>
-<div class="puente" aria-live="polite"><div><div class="aro-carga"><img src="assets/img/logo.webp" alt=""></div><p>Abriendo la agenda de BabyDoll…</p><small>Se abre en una pestaña nueva. Booksy carga primero su página y enseguida te abre el calendario de tu tratamiento: solo te queda elegir día y hora.</small><div class="puente-alt"><a class="btn btn-oro puente-link" target="_blank" rel="noopener">Abrir la agenda</a><button class="btn btn-linea puente-volver">Volver a la web</button></div></div></div>
+<div class="puente" aria-live="polite"><div><div class="aro-carga"><img src="assets/img/logo.webp" alt=""></div><p>Abriendo la agenda de BabyDoll…</p><small>Se abre en una pestaña nueva. Booksy carga primero su página y enseguida te abre el calendario de tu tratamiento: solo te queda elegir día y hora.</small><div class="puente-alt"><a class="btn btn-oro puente-link" target="_blank" rel="noopener">Abrir la agenda</a><button class="btn btn-linea puente-volver">Volver a la web</button></div><a class="puente-gracias" href="gracias.html">¿Ya has reservado? Mira qué hacer antes de tu cita →</a></div></div>
 <div class="aviso-toast" role="status"></div>
 <div class="lightbox" aria-modal="true" role="dialog"><img alt=""><button class="cerrar" aria-label="Cerrar">×</button><button class="ant" aria-label="Anterior">‹</button><button class="sig" aria-label="Siguiente">›</button></div>
 <div class="visor" aria-modal="true" role="dialog"><div class="caja"><div class="barras"></div><div class="cab-h"><img src="assets/img/logo.webp" alt="" style="background:#000;object-fit:contain"><span>babydollstudio_ · <span class="t-h"></span></span></div><button class="cerrar" aria-label="Cerrar">×</button><div class="zona izq"></div><div class="zona der"></div><div class="pie-h"><p class="p-h"></p><a class="btn btn-oro l-h" href="#" target="_blank" rel="noopener" style="padding:.8em 1.4em">{IG_SVG} Ver el destacado en Instagram</a></div></div></div>
@@ -207,6 +207,13 @@ PORTADILLAS = {
     'cuidados.html': [(1, 'rama', 'hilo')],
     'contacto.html': [(1, 'brujula', 'rama'), (2, 'destellos', 'monograma')],
 }
+import extras as X
+INSERTAR = {
+    'index.html': [('<section class="ladrillo sec oscuro" id="estudio">', lambda: X.quiz_html())],
+    'servicios.html': [('<span class="eyebrow">De un vistazo', lambda: X.quiz_html()),
+                       ('<section class="cta-final', lambda: X.glosario_html() + X.faq_general())],
+    'cejas.html': [('<section class="sec" id="dudas">', lambda: X.tabla_cejas())],
+}
 def con_marcas(nombre, html):
     import re as _re
     pares = {i: (a, b) for i, a, b in PORTADILLAS.get(nombre, [])}
@@ -223,6 +230,12 @@ def con_marcas(nombre, html):
 
 def escribir(nombre, contenido):
     contenido = con_marcas(nombre, contenido)
+    for marca, fn in INSERTAR.get(nombre, []):
+        assert marca in contenido, (nombre, marca)
+        i = contenido.index(marca)
+        if not marca.startswith('<section'): i = contenido.rfind('<section', 0, i)
+        contenido = contenido[:i] + fn() + contenido[i:]
+    contenido = contenido.replace('</footer>', X.AJUSTE + '</footer>', 1).replace('</body>', X.SEGUIR + '</body>', 1)
     open(P(nombre), 'w', encoding='utf-8').write(contenido); print('✓', nombre, f'{len(contenido) // 1024} KB')
 
 def marquesina(ps, cls=''):
@@ -273,7 +286,7 @@ def instagram_html(n=12, titulo=True):
     cab = '<div class="centro cab"><span class="eyebrow">@babydollstudio_</span><h2 class="titulo rv">Síguenos y <em>enamórate</em></h2><p class="lead rv">Trabajos recién hechos, procesos y el día a día del estudio. Toca un destacado para verlo aquí mismo o abre los vídeos sin salir de la web.</p></div>' if titulo else ''
     return f'''{cab}<div class="red-cab"><div class="ig-perfil"><div class="avatar"><img src="assets/img/logo.webp" alt="" style="object-fit:contain"></div><div><b>babydollstudio_</b><small>The Brows Studio BabyDoll · Santa Cruz de Tenerife</small></div></div>
 <div class="botones"><a class="btn btn-ig" href="{IG}" target="_blank" rel="noopener">{IG_SVG} Instagram</a><a class="btn btn-tk" href="{TK}" target="_blank" rel="noopener">{TK_SVG} TikTok</a><a class="btn btn-gm" href="{GOOGLE}" target="_blank" rel="noopener">{G_SVG} Google</a></div></div>
-{historias_html()}<div class="ig-grid">{grid}</div>'''
+{historias_html()}<div class="ig-grid">{grid}</div>{X.muro_html() if n >= 12 else ''}'''
 
 def ubicacion_html():
     hor = ''.join(f'<tr data-d="{d}"><td>{n}</td><td>{h}</td></tr>' for d, n, h in HORARIO)
@@ -563,6 +576,11 @@ def pagina_cuidados():
     cuerpo += f'''<section class="sec crema" id="guia"><div class="wrap-s" style="width:min(900px,92vw)"><div class="centro cab rv"><span class="eyebrow">Con cuidado y cariño</span><h2 class="titulo">Tu resultado, <em>en tus manos</em></h2><p class="lead">Un buen cuidado es la mitad del resultado. Aquí tienes, tratamiento a tratamiento, lo que conviene hacer antes y después.</p></div><div class="faq">{bloques}</div></div></section>{cta_final()}'''
     escribir('cuidados.html', head('Cuidados antes y después · BabyDoll', 'Guía de cuidados para cejas, pestañas, uñas, pedicura, faciales y micropigmentación en BabyDoll.') + nav('cuidados.html') + cuerpo + pie())
 
+def pagina_gracias():
+    botones = f'<a class="btn btn-oro" href="servicios.html">{ico("cal")} Ver tratamientos</a>'
+    cuerpo = hero_pagina('v1-pared', None, 'Gracias', 'Gracias', 'por reservar', 'Tu cita está en marcha. Esto es lo que conviene saber antes de venir.', botones) + X.gracias_cuerpo(hero_pagina, ico, wa('¡Hola! Acabo de reservar y tengo una duda.'), DIR, WA_SVG) + cta_final()
+    escribir('gracias.html', head('Gracias por reservar · BabyDoll', 'Qué hacer antes de tu cita en The Brows Studio BabyDoll.') + nav('gracias.html') + cuerpo + pie())
+
 def pagina_contacto():
     faq = [('¿Dónde está exactamente el estudio?', f'En {DIR}. Busca el número 43 de General Serrano: BabyDoll ocupa el local 3, con el rótulo negro y dorado.'),
            ('¿Cómo puedo reservar?', 'Online desde esta web (eliges tus tratamientos y se abre la agenda de Booksy) o por WhatsApp al 691 760 676.'),
@@ -579,4 +597,4 @@ def pagina_contacto():
 if __name__ == '__main__':
     pagina_inicio()
     for f in FAMILIAS: pagina_familia(f)
-    pagina_servicios(); pagina_reservar(); pagina_antes(); pagina_adriana(); pagina_galeria(); pagina_diario(); pagina_formacion(); pagina_cuidados(); pagina_contacto()
+    pagina_gracias(); pagina_servicios(); pagina_reservar(); pagina_antes(); pagina_adriana(); pagina_galeria(); pagina_diario(); pagina_formacion(); pagina_cuidados(); pagina_contacto()
