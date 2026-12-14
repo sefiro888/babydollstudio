@@ -210,11 +210,20 @@ PORTADILLAS = {
     'contacto.html': [(1, 'brujula', 'rama'), (2, 'destellos', 'monograma')],
 }
 import extras as X
+def carpeta_html():
+    hojas = [dict(image=img('bk-37'), title='Cejas', code='01', detail='Hilo · Henna · Lift', href='cejas.html', alt='Cejas diseñadas con hilo'),
+             dict(image=img('bk-50'), title='Pestañas', code='02', detail='Lash Lift con tinte', href='pestanas.html', alt='Lash Lift'),
+             dict(image=img('bk-12'), title='Manos y uñas', code='03', detail='Semipermanente · Gel-X', href='manos-y-unas.html', alt='Manicura'),
+             dict(image=img('bk-54'), title='Faciales', code='04', detail='Limpieza · Peeling · Dermapen', href='faciales.html', alt='Tratamiento facial')]
+    return f'''<section class="sec noir oscuro" id="portfolio"><div class="wrap"><div class="centro cab rv"><span class="eyebrow">Portfolio</span><h2 class="titulo">Abre la <em>carpeta</em></h2><p class="lead">Cuatro mundos del estudio en un gesto. Pulsa la carpeta y elige el que te apetece.</p></div>
+<div data-carpeta data-titulo="Portfolio" data-subtitulo="Trabajos reales del estudio" data-linea="Santa Cruz de Tenerife" data-pie="Adriana Navarrete" data-logo="{img('logo')}" data-abrir="Abrir carpeta" data-cerrar="Cerrar carpeta" data-hojas='{e(json.dumps(hojas, ensure_ascii=False))}'></div></div></section>
+<script src="assets/js/carpeta.js?v={V}" defer></script>'''
 INSERTAR = {
     'index.html': [('<section class="ladrillo sec oscuro" id="estudio">', lambda: X.quiz_html())],
     'servicios.html': [('<span class="eyebrow">De un vistazo', lambda: X.quiz_html()),
                        ('<section class="cta-final', lambda: X.glosario_html() + X.faq_general())],
     'cejas.html': [('<section class="sec" id="dudas">', lambda: X.tabla_cejas())],
+    'antes-y-despues.html': [('<section class="sec crema" id="comparar">', lambda: carpeta_html())],
 }
 def con_marcas(nombre, html):
     import re as _re
