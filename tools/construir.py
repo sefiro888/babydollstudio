@@ -345,7 +345,7 @@ def portadas_html(cols1, cols2, cols3):
   <h1 class="palabras">Tu cita, <em>lista</em> en un minuto</h1>
   <p class="lead rv d1">Elige el tratamiento, mira las horas libres y reserva. Sin llamadas ni esperas, y con todo explicado antes de venir.</p>
   {botones}{chips}</div></section>''')
-    out.append(f'''<section class="hero portada p-video v-pared" data-portada="6" data-nombre="Vídeo: la pared" data-video="assets/video/portada.mp4" hidden>
+    out.append(f'''<section class="hero portada p-video v-pared" data-portada="6" data-nombre="Vídeo: la pared" data-video="assets/video/portada.mp4" data-video-movil="assets/video/portada-movil.mp4" data-poster-movil="{img("vid-pared-movil")}" hidden>
  <video muted loop playsinline preload="none" poster="{img("vid-pared")}"></video>
  <div class="vid-txt">{eyebrow}<h1 class="palabras">Bienvenida a <em>BabyDoll</em></h1><p class="lead rv d1">Cejas, uñas, pedicura, faciales y micropigmentación en el centro de Santa Cruz.</p>{botones}</div></section>''')
     out.append(f'''<section class="hero portada p-video v-adriana" data-portada="7" data-nombre="Vídeo: Adriana" data-video="assets/video/recepcion.mp4" hidden>
