@@ -329,22 +329,25 @@ def portadas_html(cols1, cols2, cols3):
     chips = '<div class="chips rv d3"><span class="chip"><span class="estrellas">★★★★★</span><b>5,0</b> en Booksy · 145 opiniones</span><span class="chip estado"></span><span class="chip">' + str(TOTAL) + ' servicios en carta</span></div>'
     eyebrow = '<span class="eyebrow rv">Santa Cruz de Tenerife · General Serrano 43</span>'
     out = []
+    out.append(f'''<section class="hero portada p-video v-adriana" id="inicio" data-portada="1" data-nombre="Te recibe Adriana" data-video="assets/video/recepcion.mp4">
+ <video muted loop playsinline preload="none" poster="{img("vid-recepcion")}"></video>
+ <div class="vid-txt">{eyebrow}<h1 class="palabras">Te recibe <em>Adriana</em></h1><p class="lead rv d1">Un estudio con carácter, donde cada cita empieza escuchándote. Reserva y elige tu día y tu hora.</p>{botones}{chips}</div></section>''')
     # 1 · fotos en movimiento
-    out.append(f'''<section class="hero hero-home portada p-columnas" id="inicio" data-portada="1" data-nombre="Fotos en movimiento"><canvas class="polvo" aria-hidden="true"></canvas>
+    out.append(f'''<section class="hero hero-home portada p-columnas" data-portada="2" data-nombre="Fotos en movimiento" hidden><canvas class="polvo" aria-hidden="true"></canvas>
  <div class="hero-txt">{eyebrow}
   <h1 class="palabras"><span class="script">BabyDoll</span> Tu mirada, tus manos, tu piel en el mejor momento</h1>
   <p class="lead rv d1">Estudio de belleza de estilo glam e industrial especializado en cejas con hilo, con uñas Gel-X, pedicura, faciales y micropigmentación. Elige tu tratamiento y ve directa al calendario.</p>
   {botones}{chips}</div>
  <div class="hero-cols" aria-hidden="true">{cols1}{cols2}{cols3}</div><span class="scroll-ind"></span></section>''')
     # 2 · la pared
-    out.append(f'''<section class="hero portada p-pared" data-portada="2" data-nombre="La pared del estudio" hidden>
+    out.append(f'''<section class="hero portada p-pared" data-portada="3" data-nombre="La pared del estudio" hidden>
  <div class="fondo"><img src="{img("ladrillo")}" alt=""></div><canvas class="polvo" aria-hidden="true"></canvas>
  <div class="contenido centro"><img class="logo-portada rv" src="{img("logo")}" alt="The Brows Studio BabyDoll" width="190" height="190">{eyebrow}
   <h1 class="palabras">Donde el glamour se encuentra con la <em>precisión</em></h1>
   <p class="lead rv d1">Cejas con hilo, uñas, pedicura, faciales y micropigmentación en un estudio con carácter, en pleno centro de Santa Cruz.</p>
   {botones}{chips}</div><span class="scroll-ind"></span></section>''')
     # 3 · editorial con Adriana
-    out.append(f'''<section class="hero portada p-editorial" data-portada="3" data-nombre="Con Adriana" hidden>
+    out.append(f'''<section class="hero portada p-editorial" data-portada="4" data-nombre="Con Adriana" hidden>
  <canvas class="polvo" aria-hidden="true"></canvas>
  <div class="wrap ed-grid"><div class="ed-txt">{eyebrow}
   <h1 class="palabras">Una mirada <em>diseñada</em> a mano, hilo a hilo</h1>
@@ -353,31 +356,10 @@ def portadas_html(cols1, cols2, cols3):
   <div class="ed-fotos"><div class="arco rv-img"><img src="{img("v1-adriana")}" alt="Adriana, especialista en cejas con hilo" loading="eager"></div>
    <div class="ed-peq p1"><img src="{img("bk-37")}" alt="" loading="eager"></div><div class="ed-peq p2"><img src="{img("bk-22")}" alt="" loading="eager"></div>
    <div class="sello"><svg viewBox="0 0 200 200"><defs><path id="circ2" d="M100 100m-80 0a80 80 0 1 1 160 0a80 80 0 1 1-160 0"/></defs><text font-size="15" letter-spacing="5" fill="#efd99a" font-family="Manrope"><textPath href="#circ2">THE BROWS STUDIO · BABYDOLL · TENERIFE · </textPath></text></svg><img src="{img("logo")}" alt=""></div></div></div></section>''')
-    # 4 · galería en movimiento
-    sl = [("bk-37", "Cejas", "cejas"), ("bk-50", "Pestañas", "pestanas"), ("bk-12", "Manicura y Gel-X", "manos-y-unas"), ("bk-53", "Pedicura", "pedicura"), ("bk-54", "Faciales", "faciales"), ("bk-22", "Micropigmentación", "micropigmentacion")]
-    imgs = ''.join(f'<div class="slide{" on" if i == 0 else ""}"><img src="{img(k)}" alt="{n}" loading="eager"></div>' for i, (k, n, _) in enumerate(sl))
-    caps = ''.join(f'<a class="sl-cap{" on" if i == 0 else ""}" href="{sg}.html"><span>{i + 1:02d}</span><b>{n}</b><i>Descubrir →</i></a>' for i, (k, n, sg) in enumerate(sl))
-    dots = ''.join(f'<button class="sl-dot{" on" if i == 0 else ""}" aria-label="Ver {n}"><i></i></button>' for i, (k, n, sg) in enumerate(sl))
-    out.append(f'''<section class="hero portada p-slides" data-portada="4" data-nombre="Galería en movimiento" hidden>
- <div class="sl-img">{imgs}</div><canvas class="polvo" aria-hidden="true"></canvas>
- <div class="sl-txt">{eyebrow}<h1 class="palabras">Seis formas de <em>sentirte</em> tú</h1>
-  <p class="lead rv d1">Cejas, pestañas, uñas, pedicura, faciales y micropigmentación. Elige tu tratamiento y reserva directa al calendario.</p>{botones}
-  <div class="sl-caps rv d3">{caps}</div><div class="sl-dots">{dots}</div></div></section>''')
-    # 5 · mosaico
-    mos = ''.join(f'<img src="{img(k)}" alt="" loading="eager">' for k in ["bk-37", "bk-12", "bk-54", "bk-50", "bk-59", "bk-22", "bk-13", "bk-53"])
-    out.append(f'''<section class="hero portada p-mosaico" data-portada="5" data-nombre="Mosaico de trabajos" hidden>
- <div class="mos-fondo" aria-hidden="true">{mos}</div><canvas class="polvo" aria-hidden="true"></canvas>
- <div class="mos-card"><img class="logo-portada rv" src="{img("logo")}" alt="" width="110" height="110">{eyebrow}
-  <h1 class="palabras">Tu cita, <em>lista</em> en un minuto</h1>
-  <p class="lead rv d1">Elige el tratamiento, mira las horas libres y reserva. Sin llamadas ni esperas, y con todo explicado antes de venir.</p>
-  {botones}{chips}</div></section>''')
-    out.append(f'''<section class="hero portada p-video v-pared" data-portada="6" data-nombre="Vídeo: la pared" data-video="assets/video/portada.mp4" data-video-movil="assets/video/portada-movil.mp4" data-poster-movil="{img("vid-pared-movil")}" hidden>
+    out.append(f'''<section class="hero portada p-video v-pared" data-portada="5" data-nombre="Vídeo: la pared" data-video="assets/video/portada.mp4" data-video-movil="assets/video/portada-movil.mp4" data-poster-movil="{img("vid-pared-movil")}" hidden>
  <video muted loop playsinline preload="none" poster="{img("vid-pared")}"></video>
  <div class="vid-txt">{eyebrow}<h1 class="palabras">Bienvenida a <em>BabyDoll</em></h1><p class="lead rv d1">Cejas, uñas, pedicura, faciales y micropigmentación en el centro de Santa Cruz.</p>{botones}</div></section>''')
-    out.append(f'''<section class="hero portada p-video v-adriana" data-portada="7" data-nombre="Vídeo: Adriana" data-video="assets/video/recepcion.mp4" hidden>
- <video muted loop playsinline preload="none" poster="{img("vid-recepcion")}"></video>
- <div class="vid-txt">{eyebrow}<h1 class="palabras">Te recibe <em>Adriana</em></h1><p class="lead rv d1">Un estudio con carácter, donde cada cita empieza escuchándote. Reserva y elige tu día y tu hora.</p>{botones}{chips}</div></section>''')
-    sel = '<div class="selector-portada" aria-label="Elegir portada"><button class="sp-ant" aria-label="Portada anterior">‹</button><span class="sp-txt"><small>Portada</small><b>1/7 · Fotos en movimiento</b></span><button class="sp-sig" aria-label="Portada siguiente">›</button></div>'
+    sel = '<div class="selector-portada" aria-label="Elegir portada"><button class="sp-ant" aria-label="Portada anterior">‹</button><span class="sp-txt"><small>Portada</small><b>1/5 · Te recibe Adriana</b></span><button class="sp-sig" aria-label="Portada siguiente">›</button></div>'
     r = ''.join(out); h = '<h1 class="palabras">'; k = r.find(h) + len(h)
     r = r[:k] + r[k:].replace(h, '<h1 class="palabras" role="heading" aria-level="2">')
     return r + sel
