@@ -73,10 +73,9 @@
       const t = $('.sp-txt b'); if (t) t.textContent = `${n}/${total} · ${sec.dataset.nombre}`;
       return n;
     };
-    let guardada = 1; try { guardada = localStorage.getItem('bd-portada') || 1; } catch (e) {}
-    pedida = +(new URLSearchParams(location.search).get('portada') || guardada);
+    pedida = +(new URLSearchParams(location.search).get('portada') || 1);
     let actual = mostrar(pedida);
-    const recordar = () => { try { localStorage.setItem('bd-portada', actual); } catch (e) {} };
+    const recordar = () => {};
     $('.sp-ant')?.addEventListener('click', () => { actual = mostrar(actual - 1); recordar(); scrollTo({ top: 0 }); });
     $('.sp-sig')?.addEventListener('click', () => { actual = mostrar(actual + 1); recordar(); scrollTo({ top: 0 }); });
     mostrarVideo = n => { actual = mostrar(n); };
